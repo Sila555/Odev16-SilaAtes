@@ -1,0 +1,99 @@
+/* Temel Ayarlar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* KURAL 5: Sabit Ödev Numarası */
+.odev-no {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    z-index: 1000;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Ana Flex Yapısı */
+.container {
+    display: flex;
+    height: 100vh; /* Tam ekran yüksekliği */
+    width: 100%;
+}
+
+/* --- SOL SÜTUN AYARLARI --- */
+.sol-sutun {
+    flex: 1; /* Ekranın yarısı */
+    display: flex;
+    flex-direction: column; /* Alt alta dizilim */
+    border-right: 5px solid white; /* Kutular arası beyaz çizgi */
+}
+
+.sol-ust-mavi {
+    flex: 2; /* Üst kısım daha geniş (2 birim) */
+    background-color: #4A90E2; /* Mavi */
+}
+
+.sol-alt-kirmizi {
+    flex: 1; /* Alt kısım daha dar (1 birim) */
+    background-color: #E74C3C; /* Kırmızı */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    border-top: 5px solid white;
+}
+
+/* --- SAĞ SÜTUN AYARLARI --- */
+.sag-sutun {
+    flex: 1; /* Ekranın diğer yarısı */
+    display: flex;
+    flex-direction: column; /* Alt alta dizilim */
+}
+
+.sag-ust-sari {
+    flex: 1; /* Sarı kısım */
+    background-color: #F1C40F; /* Sarı */
+    border-bottom: 5px solid white;
+}
+
+.sag-orta-yesil {
+    flex: 2; /* Yeşil kısım daha geniş olsun */
+    background-color: #8BC34A; /* Yeşil */
+    border-bottom: 5px solid white;
+}
+
+.sag-alt-mavi {
+    flex: 1; /* Mavi kısım */
+    background-color: #4A90E2; /* Mavi */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* KURAL 3: Mobil Uyum (Responsive) */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Mobilde yan yana değil alt alta olsun */
+        height: auto;
+    }
+
+    .sol-sutun, .sag-sutun {
+        width: 100%;
+        min-height: 400px; /* Mobilde her sütuna yükseklik ver */
+        border-right: none;
+    }
+}
